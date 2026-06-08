@@ -11,6 +11,21 @@
         <h1>HTML5 Input Forms Demo</h1>
         <p class="subtitle">Using HTML5 Inputs, CSS Media Queries and JavaScript Events</p>
         <form id="userForm">
+            <!-- UC 1: First Name -->
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input 
+                    type="text" 
+                    id="firstName" 
+                    placeholder="Enter First Name"
+                    autofocus
+                    required
+                >
+                <small id="firstNameError"></small>
+            </div>
+
+            <button type="submit">Submit</button>
+            <button type="reset" class="reset-btn">Reset</button>
         </form>
         <div id="result"></div>
     </div>
