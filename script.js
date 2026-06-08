@@ -56,11 +56,21 @@ function validateMobile() {
     }
 }
 
-// UC 4: Password Validation - Rule 1
+// UC 4 and UC 5: Password Validation
 // Rule 1: Minimum 8 characters
+// Rule 2: At least 1 uppercase letter
+// Rule 3: At least 1 numeric number
+// Rule 4: Exactly 1 special character
 function validatePassword() {
     const passwordValue = password.value;
+
     const minLength = passwordValue.length >= 8;
+    const hasUpperCase = /[A-Z]/.test(passwordValue);
+    const hasNumber = /[0-9]/.test(passwordValue);
+
+    // Matches special characters
+    const specialCharacters = passwordValue.match(/[^a-zA-Z0-9]/g);
+    const hasExactlyOneSpecialChar = specialCharacters !== null && specialCharacters.length === 1;
 
     if (!minLength) {
         passwordError.textContent = "Password must have minimum 8 characters";
@@ -68,7 +78,25 @@ function validatePassword() {
         return false;
     }
 
-    passwordError.textContent = "Valid Password (Min 8 Characters)";
+    if (!hasUpperCase) {
+        passwordError.textContent = "Password must have at least 1 uppercase letter";
+        passwordError.className = "error";
+        return false;
+    }
+
+    if (!hasNumber) {
+        passwordError.textContent = "Password must have at least 1 number";
+        passwordError.className = "error";
+        return false;
+    }
+
+    if (!hasExactlyOneSpecialChar) {
+        passwordError.textContent = "Password must have exactly 1 special character";
+        passwordError.className = "error";
+        return false;
+    }
+
+    passwordError.textContent = "Valid Password";
     passwordError.className = "success";
     return true;
 }
