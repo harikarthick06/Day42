@@ -3,10 +3,12 @@ const form = document.getElementById("userForm");
 const firstName = document.getElementById("firstName");
 const email = document.getElementById("email");
 const mobile = document.getElementById("mobile");
+const password = document.getElementById("password");
 
 const firstNameError = document.getElementById("firstNameError");
 const emailError = document.getElementById("emailError");
 const mobileError = document.getElementById("mobileError");
+const passwordError = document.getElementById("passwordError");
 const result = document.getElementById("result");
 
 // UC 1: First Name Validation
@@ -40,8 +42,6 @@ function validateEmail() {
 }
 
 // UC 3: Mobile Number Validation
-// Rule: Country code followed by space and 10 digit number
-// Example: 91 9919819801
 function validateMobile() {
     const mobilePattern = /^[0-9]{2}\s[0-9]{10}$/;
 
@@ -56,10 +56,28 @@ function validateMobile() {
     }
 }
 
+// UC 4: Password Validation - Rule 1
+// Rule 1: Minimum 8 characters
+function validatePassword() {
+    const passwordValue = password.value;
+    const minLength = passwordValue.length >= 8;
+
+    if (!minLength) {
+        passwordError.textContent = "Password must have minimum 8 characters";
+        passwordError.className = "error";
+        return false;
+    }
+
+    passwordError.textContent = "Valid Password (Min 8 Characters)";
+    passwordError.className = "success";
+    return true;
+}
+
 // Event Listeners for real-time input validation
 firstName.addEventListener("input", validateFirstName);
 email.addEventListener("input", validateEmail);
 mobile.addEventListener("input", validateMobile);
+password.addEventListener("input", validatePassword);
 
 // Submit Event
 form.addEventListener("submit", function (event) {
@@ -68,8 +86,14 @@ form.addEventListener("submit", function (event) {
     const isFirstNameValid = validateFirstName();
     const isEmailValid = validateEmail();
     const isMobileValid = validateMobile();
+    const isPasswordValid = validatePassword();
 
-    if (isFirstNameValid && isEmailValid && isMobileValid) {
+    if (
+        isFirstNameValid &&
+        isEmailValid &&
+        isMobileValid &&
+        isPasswordValid
+    ) {
         result.style.display = "block";
         result.style.backgroundColor = "#d4edda";
         result.style.color = "#155724";
@@ -87,5 +111,6 @@ form.addEventListener("reset", function () {
     firstNameError.textContent = "";
     emailError.textContent = "";
     mobileError.textContent = "";
+    passwordError.textContent = "";
     result.style.display = "none";
 });
