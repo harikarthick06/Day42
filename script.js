@@ -2,9 +2,11 @@
 const form = document.getElementById("userForm");
 const firstName = document.getElementById("firstName");
 const email = document.getElementById("email");
+const mobile = document.getElementById("mobile");
 
 const firstNameError = document.getElementById("firstNameError");
 const emailError = document.getElementById("emailError");
+const mobileError = document.getElementById("mobileError");
 const result = document.getElementById("result");
 
 // UC 1: First Name Validation
@@ -23,9 +25,6 @@ function validateFirstName() {
 }
 
 // UC 2: Email Validation
-// Example: abc.xyz@bl.co.in
-// Mandatory: abc, bl, co
-// Optional: xyz, in
 function validateEmail() {
     const emailPattern = /^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,}(\.[a-zA-Z]{2,})?$/;
 
@@ -40,9 +39,27 @@ function validateEmail() {
     }
 }
 
+// UC 3: Mobile Number Validation
+// Rule: Country code followed by space and 10 digit number
+// Example: 91 9919819801
+function validateMobile() {
+    const mobilePattern = /^[0-9]{2}\s[0-9]{10}$/;
+
+    if (mobilePattern.test(mobile.value)) {
+        mobileError.textContent = "Valid Mobile Number";
+        mobileError.className = "success";
+        return true;
+    } else {
+        mobileError.textContent = "Enter mobile number like 91 9919819801";
+        mobileError.className = "error";
+        return false;
+    }
+}
+
 // Event Listeners for real-time input validation
 firstName.addEventListener("input", validateFirstName);
 email.addEventListener("input", validateEmail);
+mobile.addEventListener("input", validateMobile);
 
 // Submit Event
 form.addEventListener("submit", function (event) {
@@ -50,8 +67,9 @@ form.addEventListener("submit", function (event) {
 
     const isFirstNameValid = validateFirstName();
     const isEmailValid = validateEmail();
+    const isMobileValid = validateMobile();
 
-    if (isFirstNameValid && isEmailValid) {
+    if (isFirstNameValid && isEmailValid && isMobileValid) {
         result.style.display = "block";
         result.style.backgroundColor = "#d4edda";
         result.style.color = "#155724";
@@ -68,5 +86,6 @@ form.addEventListener("submit", function (event) {
 form.addEventListener("reset", function () {
     firstNameError.textContent = "";
     emailError.textContent = "";
+    mobileError.textContent = "";
     result.style.display = "none";
 });
