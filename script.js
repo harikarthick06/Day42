@@ -1,17 +1,23 @@
 // Getting form elements
 const form = document.getElementById("userForm");
+
 const firstName = document.getElementById("firstName");
 const email = document.getElementById("email");
 const mobile = document.getElementById("mobile");
 const password = document.getElementById("password");
+const range = document.getElementById("range");
 
 const firstNameError = document.getElementById("firstNameError");
 const emailError = document.getElementById("emailError");
 const mobileError = document.getElementById("mobileError");
 const passwordError = document.getElementById("passwordError");
+
+const rangeValue = document.getElementById("rangeValue");
 const result = document.getElementById("result");
 
+
 // UC 1: First Name Validation
+// Rule: Starts with capital letter and minimum 3 characters
 function validateFirstName() {
     const firstNamePattern = /^[A-Z][a-zA-Z]{2,}$/;
 
@@ -26,7 +32,11 @@ function validateFirstName() {
     }
 }
 
+
 // UC 2: Email Validation
+// Example: abc.xyz@bl.co.in
+// Mandatory: abc, bl, co
+// Optional: xyz, in
 function validateEmail() {
     const emailPattern = /^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)?@[a-zA-Z0-9]+\.[a-zA-Z]{2,}(\.[a-zA-Z]{2,})?$/;
 
@@ -41,7 +51,10 @@ function validateEmail() {
     }
 }
 
+
 // UC 3: Mobile Number Validation
+// Rule: Country code followed by space and 10 digit number
+// Example: 91 9919819801
 function validateMobile() {
     const mobilePattern = /^[0-9]{2}\s[0-9]{10}$/;
 
@@ -55,6 +68,7 @@ function validateMobile() {
         return false;
     }
 }
+
 
 // UC 4 and UC 5: Password Validation
 // Rule 1: Minimum 8 characters
@@ -70,6 +84,7 @@ function validatePassword() {
 
     // Matches special characters
     const specialCharacters = passwordValue.match(/[^a-zA-Z0-9]/g);
+
     const hasExactlyOneSpecialChar = specialCharacters !== null && specialCharacters.length === 1;
 
     if (!minLength) {
@@ -101,11 +116,19 @@ function validatePassword() {
     return true;
 }
 
+
 // Event Listeners for real-time input validation
 firstName.addEventListener("input", validateFirstName);
 email.addEventListener("input", validateEmail);
 mobile.addEventListener("input", validateMobile);
 password.addEventListener("input", validatePassword);
+
+
+// Range Field Event Handling
+range.addEventListener("input", function () {
+    rangeValue.textContent = range.value;
+});
+
 
 // Submit Event
 form.addEventListener("submit", function (event) {
@@ -134,11 +157,14 @@ form.addEventListener("submit", function (event) {
     }
 });
 
+
 // Reset Event
 form.addEventListener("reset", function () {
     firstNameError.textContent = "";
     emailError.textContent = "";
     mobileError.textContent = "";
     passwordError.textContent = "";
+
     result.style.display = "none";
+    rangeValue.textContent = "50";
 });

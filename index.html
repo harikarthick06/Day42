@@ -2,15 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Important for mobile responsive design -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HTML5 Input Form Demo</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <div class="container">
+
         <h1>HTML5 Input Forms Demo</h1>
         <p class="subtitle">Using HTML5 Inputs, CSS Media Queries and JavaScript Events</p>
+
         <form id="userForm">
+
             <!-- UC 1: First Name -->
             <div class="form-group">
                 <label for="firstName">First Name</label>
@@ -61,11 +69,115 @@
                 <small id="passwordError"></small>
             </div>
 
+            <!-- URL Field -->
+            <div class="form-group">
+                <label for="website">URL Field</label>
+                <input 
+                    type="url" 
+                    id="website" 
+                    placeholder="https://example.com"
+                >
+            </div>
+
+            <!-- Number Field -->
+            <div class="form-group">
+                <label for="age">Number Field</label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    min="18" 
+                    max="60" 
+                    step="1"
+                    placeholder="Enter age"
+                >
+            </div>
+
+            <!-- Range Field -->
+            <div class="form-group">
+                <label for="range">Range Field</label>
+                <input 
+                    type="range" 
+                    id="range" 
+                    min="0" 
+                    max="100" 
+                    step="10"
+                >
+                <p>Range Value: <span id="rangeValue">50</span></p>
+            </div>
+
+            <!-- Search Field -->
+            <div class="form-group">
+                <label for="search">Search Field</label>
+                <input 
+                    type="search" 
+                    id="search" 
+                    placeholder="Search here"
+                >
+            </div>
+
+            <!-- Date Field -->
+            <div class="form-group">
+                <label for="date">Date Field</label>
+                <input type="date" id="date">
+            </div>
+
+            <!-- Time Field -->
+            <div class="form-group">
+                <label for="time">Time Field</label>
+                <input type="time" id="time">
+            </div>
+
+            <!-- Datetime Local Field -->
+            <div class="form-group">
+                <label for="datetime">Datetime Field</label>
+                <input type="datetime-local" id="datetime">
+            </div>
+
+            <!-- Month Field -->
+            <div class="form-group">
+                <label for="month">Month Field</label>
+                <input type="month" id="month">
+            </div>
+
+            <!-- Week Field -->
+            <div class="form-group">
+                <label for="week">Week Field</label>
+                <input type="week" id="week">
+            </div>
+
+            <!-- Color Field -->
+            <div class="form-group">
+                <label for="color">Color Field</label>
+                <input type="color" id="color">
+            </div>
+
+            <!-- Combo Box Field -->
+            <div class="form-group">
+                <label for="course">Combo Box</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="js">JavaScript</option>
+                    <option value="java">Java</option>
+                </select>
+            </div>
+
+            <!-- Multiple Attribute -->
+            <div class="form-group">
+                <label for="files">Multiple File Upload</label>
+                <input type="file" id="files" multiple>
+            </div>
+
             <button type="submit">Submit</button>
             <button type="reset" class="reset-btn">Reset</button>
+
         </form>
+
         <div id="result"></div>
+
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
